@@ -26,6 +26,7 @@ parameters:
 
         aliases:
             '@vendor/floor12/yii2-module-files': .
+            '@bower': vendor/bower-asset
 
         yiiAppTypes:
             -

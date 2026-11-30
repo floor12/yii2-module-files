@@ -40,7 +40,7 @@
   "require-dev": {
     "phpunit/phpunit": "^10.5",
     "phpstan/phpstan": "^2.3",
-    "mspirkov/yii2-phpstan": "^0.19",
+    "mspirkov/yii2-phpstan": "^0.20",
     "yiisoft/yii2-bootstrap": "^2.0"
   },
   "autoload": {
