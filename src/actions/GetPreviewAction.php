@@ -89,7 +89,7 @@ class GetPreviewAction extends Action
         $response = Yii::$app->response;
         $response->format = Response::FORMAT_RAW;
         $coontentType = mime_content_type($filename);
-        $this->setHeaders($response, $coontentType, md5($this->model->created));
+        $this->setHeaders($response, $coontentType, md5((string)$this->model->created));
         $stream = fopen($filename, 'rb');
         Yii::$app->response->sendStreamAsFile($stream, $this->model->title, [
             'inline' => true,

@@ -23,7 +23,7 @@ class VideoWidget extends Widget
     {
         if ($this->model->type !== FileType::VIDEO)
             return null;
-        $source = Html::tag('source', null, ['src' => $this->model->getHref(), 'type' => $this->model->content_type]);
+        $source = Html::tag('source', '', ['src' => $this->model->getHref(), 'type' => $this->model->content_type]);
         return Html::tag('video', $source, $this->options);
     }
 }

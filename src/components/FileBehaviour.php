@@ -67,7 +67,7 @@ class FileBehaviour extends Behavior
                     ['object_id' => 0],
                     [
                         'class' => $this->owner->className(),
-                        'object_id' => $this->owner->id,
+                        'object_id' => $this->getOwnerId(),
                         'field' => $field,
                     ]
                 )->execute();
@@ -77,7 +77,7 @@ class FileBehaviour extends Behavior
                         continue;
                     $file = File::findOne($id);
                     if ($file) {
-                        $file->object_id = $this->owner->id;
+                        $file->object_id = $this->getOwnerId();
                         $file->ordering = $order++;
                         $file->save();
                         if (!$file->save()) {
@@ -94,7 +94,7 @@ class FileBehaviour extends Behavior
     {
         File::deleteAll([
             'class' => $this->owner->className(),
-            'object_id' => $this->owner->id,
+            'object_id' => $this->getOwnerId(),
         ]);
     }
 
@@ -221,7 +221,7 @@ class FileBehaviour extends Behavior
                     $this->cachedFiles[$att_name] = File::find()
                         ->where(
                             [
-                                'object_id' => $this->owner->id,
+                                'object_id' => $this->getOwnerId(),
                                 'field' => $att_name,
                                 'class' => $this->owner->className()
                             ])
@@ -231,7 +231,7 @@ class FileBehaviour extends Behavior
                     $this->cachedFiles[$att_name] = File::find()
                         ->where(
                             [
-                                'object_id' => $this->owner->id,
+                                'object_id' => $this->getOwnerId(),
                                 'field' => $att_name,
                                 'class' => $this->owner->className()
                             ])
@@ -265,5 +265,14 @@ class FileBehaviour extends Behavior
     function getRealAttributeName($attribute)
     {
         return str_replace("_ids", "", $attribute);
+    }
+
+    /**
+     * ID модели-владельца: к нему привязываются файлы через file.object_id
+     * @return mixed
+     */
+    private function getOwnerId()
+    {
+        return $this->owner->getAttribute('id');
     }
 }

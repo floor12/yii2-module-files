@@ -24,7 +24,7 @@ class FileCreateFromPath
     private $storagePath;
     private $model;
 
-    public function __construct(ActiveRecordInterface $model, string $filePath, string $className, string $fieldName, string $storagePath, string $fileName = null)
+    public function __construct(ActiveRecordInterface $model, string $filePath, string $className, string $fieldName, string $storagePath, ?string $fileName = null)
     {
 
         $this->model = $model;
@@ -65,10 +65,7 @@ class FileCreateFromPath
         $this->model->field = $this->fieldName;
         $this->model->class = $this->className;
         $this->model->filename = $filename;
-        if ($this->model->filename)
-            $this->model->title = $this->model->filename;
-        else
-            $this->model->title = rand(0, 99999); #такой прикол )
+        $this->model->title = $this->fileName ?: $filename;
         $this->model->content_type = $this->model->mime_content_type($new_path);
         $this->model->type = $this->detectType();
         $this->model->size = filesize($new_path);

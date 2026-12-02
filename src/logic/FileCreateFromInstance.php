@@ -30,7 +30,7 @@ class FileCreateFromInstance
     private $_fullPath;
     private $_onlyUploaded;
 
-    public function __construct(UploadedFile $file, array $data, IdentityInterface $identity = null, $onlyUploaded = true)
+    public function __construct(UploadedFile $file, array $data, ?IdentityInterface $identity = null, $onlyUploaded = true)
     {
 
         $this->_onlyUploaded = $onlyUploaded;

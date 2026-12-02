@@ -37,10 +37,15 @@ class PictureListWidget extends Widget
 
         $renderedPictures = [];
 
-        if ($this->passFirst && sizeof($this->models) > 0)
+        if ($this->passFirst) {
             $this->models = array_slice($this->models, 1);
+            if (empty($this->models)) {
+                return '';
+            }
+        }
 
-        $lightboxKey = $this->models[0]->field . '-' . $this->models[0]->object_id;
+        $first = reset($this->models);
+        $lightboxKey = $first->field . '-' . $first->object_id;
 
         if ($this->lightbox) {
             LightboxAsset::register($this->getView());

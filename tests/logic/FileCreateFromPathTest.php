@@ -128,6 +128,30 @@ class FileCreateFromPathTest extends TestCase
         $this->assertEquals(FileType::IMAGE, $file->type);
         $this->assertEquals("image/jpeg", $file->content_type);
         $this->assertTrue(file_exists($file->rootPath), $file->rootPath);
+        $this->assertEquals($this->testFileName, $file->title);
+
+        $this->clearDb();
+    }
+
+    /** Без имени файла заголовком становится путь в хранилище
+     */
+    public function testCreateWithoutFileName()
+    {
+        $this->setApp();
+
+        $file = new File();
+
+        $logicObject = new FileCreateFromPath(
+            $file,
+            $this->testFilePath,
+            $this->testOwnerClassName,
+            $this->testOwnerFieldName,
+            $this->storagePath
+        );
+        $this->assertTrue($logicObject->execute());
+
+        $this->assertFalse($file->isNewRecord);
+        $this->assertEquals($file->filename, $file->title);
 
         $this->clearDb();
     }

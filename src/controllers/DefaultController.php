@@ -163,14 +163,17 @@ class DefaultController extends Controller
             throw new BadRequestHttpException('Ошибки валидации модели');
         }
 
-        $ratio = Yii::$app->request->post('ratio') ?? null;
+        // ratio попадает в JS (registerJs и onclick во вьюхах) — только число, иначе XSS
+        $ratio = (float)Yii::$app->request->post('ratio');
 
         $name = Yii::$app->request->post('name') ?? null;
 
         $view = Yii::$app->request->post('mode') == 'single' ? "_single" : "_file";
 
+        /** @var \yii\web\View $webView */
+        $webView = $this->getView();
         if ($ratio)
-            $this->getView()->registerJs("initCropper({$model->id}, '{$model->href}', {$ratio}, true);");
+            $webView->registerJs("initCropper({$model->id}, '{$model->href}', {$ratio}, true);");
 
         return $this->renderAjax($view, [
             'model' => $model,

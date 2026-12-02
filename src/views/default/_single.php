@@ -39,7 +39,7 @@ $doc_contents = [
              data-toggle="dropdown" aria-haspopup="true"
              aria-expanded="false" class="floor12-single-file-object">
             <img src="<?= $model->href ?>" class="img-responsive">
-            <?= Html::hiddenInput($name ?: ((new ReflectionClass($model->class))->getShortName() . "[{$model->field}_ids][]"), $model->id) ?>
+            <?= Html::hiddenInput($name ?: ((new ReflectionClass($model->class))->getShortName() . "[{$model->field}_ids][]"), (string)$model->id) ?>
         </div>
 
     <?php else: ?>
@@ -52,12 +52,10 @@ $doc_contents = [
              aria-expanded="false" title="<?= $model->title ?>">
 
 
-            <?= Html::hiddenInput($name ?: ((new ReflectionClass($model->class))->getShortName() . "[{$model->field}_ids][]"), $model->id) ?>
+            <?= Html::hiddenInput($name ?: ((new ReflectionClass($model->class))->getShortName() . "[{$model->field}_ids][]"), (string)$model->id) ?>
 
-            <?php if ($model->type != FileType::IMAGE): ?>
-                <?= $model->icon ?>
-                <?= $model->title ?>
-            <?php endif; ?>
+            <?= $model->icon ?>
+            <?= $model->title ?>
         </div>
     <?php endif; ?>
 
