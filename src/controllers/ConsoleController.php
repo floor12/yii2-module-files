@@ -136,7 +136,7 @@ class ConsoleController extends Controller
         $height = $this->getVideoHeight($file->class, $file->field);
         $newFileName = $file->filename . ".mp4";
         $newFilePath = $file->rootPath . ".mp4";
-        $command = Yii::$app->getModule('files')->ffmpeg . " -i {$file->rootPath} -vf scale={$width}:{$height} -threads 4 -movflags +faststart {$newFilePath}";
+        $command = Yii::$app->getModule('files')->ffmpeg . " -i {$file->rootPath} -vf scale={$width}:{$height} -threads 4 -fps_mode vfr -movflags +faststart {$newFilePath}";
         echo $command . PHP_EOL;
         exec($command,
             $outout, $result);
